@@ -1,217 +1,237 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101a2a"><title>Naruto Storm: Hidden Leaf</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#20190d">
+<title>Ninja Storm: Shinobi Chronicles</title>
 <style>
-:root{--gold:#e7c47c;--ink:#101a2a;--paper:#e7dfc8;--red:#a83d35}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080e18;color:#fff;font-family:Georgia,'Times New Roman',serif}button{font:700 12px Georgia,serif;letter-spacing:.08em;color:#f8f0dc;background:linear-gradient(135deg,#253a55,#101a2a);border:1px solid #c8a96888;padding:12px 16px;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(1.4);transform:scale(.98)}.screen{position:absolute;inset:0;display:none;overflow:auto;background:radial-gradient(ellipse at 70% 30%,#c48c4a22,transparent 38%),linear-gradient(120deg,#0a1321,#1c2c40 58%,#0b1422)}.screen.active{display:flex}.wrap{width:min(1000px,94vw);margin:auto;padding:20px 0}.panel{background:linear-gradient(135deg,#17283bdd,#0b1424f5);border:1px solid #d9bb7a88;box-shadow:0 15px 60px #0009;padding:22px;max-height:92vh;overflow:auto}.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.28em;color:var(--gold)}.logo{font:900 clamp(46px,10vw,92px)/.8 Arial,sans-serif;letter-spacing:-.08em;margin:18px 0;text-shadow:4px 5px 0 #111,0 0 25px #e7a94b55}.logo span{color:#e7a94b}.subtitle{letter-spacing:.35em;font:700 11px Arial,sans-serif;color:#d9c9a6}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.primary{background:linear-gradient(120deg,#e7c47c,#a84d32);color:#20170e;border:1px solid #ffe5a4}.split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.list{display:grid;gap:7px}.mission{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px}.mission small{display:block;color:#b9c4d0;font:10px Arial;margin-top:4px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.fighter{text-align:left;min-height:58px;padding:9px;font:700 12px Arial}.fighter.selected{border:2px solid #f1d28a;background:linear-gradient(130deg,#795a32,#1b2b42)}.muted{color:#b7c2d0;font:12px/1.5 Arial,sans-serif}.pill{display:inline-block;padding:5px 8px;background:#e7c47c22;border:1px solid #d9bb7a55;color:#e7c47c;font:10px Arial;letter-spacing:.1em}#game{display:none;position:absolute;inset:0;background:#7f9ba6;z-index:1}#hub{z-index:5;background:transparent;pointer-events:none}#hub .wrap{pointer-events:auto}#hub .panel{background:linear-gradient(135deg,#17283bee,#0b1424f2)}#game canvas{display:block;width:100%;height:100%;touch-action:none}.hud{position:absolute;inset:0;pointer-events:none;font-family:Arial,sans-serif}.top{position:absolute;top:9px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.meter{width:min(38vw,280px);padding:8px 10px;background:#0b1424eF;border:1px solid #d8c18a88;font-size:9px;letter-spacing:.16em}.track{height:8px;background:#492b32;margin-top:6px;border:1px solid #ffffff22}.fill{height:100%;width:100%;background:linear-gradient(90deg,#f0a14e,#bd3834)}.chakra{background:linear-gradient(90deg,#72dcff,#2877d5);width:60%}.enemy{background:linear-gradient(90deg,#e6c06b,#ad4638)}.stage{position:absolute;top:68px;left:50%;transform:translateX(-50%);padding:8px 13px;background:#0b1424df;border:1px solid #d8c18a77;color:#f1dfb5;font:10px Arial;letter-spacing:.18em;white-space:nowrap}.pause{position:absolute;top:10px;left:50%;transform:translateX(-50%);pointer-events:auto}.stick{position:absolute;bottom:18px;left:16px;width:106px;height:106px;border:2px solid #ffffff88;border-radius:50%;background:#dce8f022;touch-action:none;pointer-events:auto}.stick:after{content:'';position:absolute;width:40px;height:40px;left:31px;top:31px;border-radius:50%;background:#fff8;box-shadow:0 2px 10px #0005}.controls{position:absolute;right:10px;bottom:12px;display:grid;grid-template-columns:repeat(3,62px);gap:6px;pointer-events:auto}.controls button{width:62px;height:49px;padding:2px;font:700 9px Arial,sans-serif;background:#111d30ee}.controls .primary{background:linear-gradient(135deg,#edc878,#b64b30);color:#20170e}.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#050911bb;pointer-events:auto}.overlay .panel{text-align:center;width:min(440px,90vw)}.toast{position:absolute;left:50%;bottom:145px;transform:translateX(-50%);background:#0b1424eF;border:1px solid #d8c18a88;padding:8px 14px;font:11px Arial;pointer-events:none;white-space:nowrap}.quest{position:absolute;left:12px;bottom:12px;padding:9px 12px;background:#0b1424df;border-left:3px solid #e7c47c;font:10px Arial;max-width:45vw;pointer-events:none}@media(max-width:650px){.split{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.panel{padding:15px}.controls{grid-template-columns:repeat(3,53px);right:7px;bottom:8px;gap:5px}.controls button{width:53px;height:46px;font-size:8px}.stick{width:92px;height:92px;left:9px;bottom:10px}.stick:after{left:25px;top:25px}.meter{font-size:8px;padding:6px}.stage{top:66px;font-size:8px}.toast{bottom:130px}}
-.storm-title{display:none!important}.title-art{width:min(1100px,92vw);min-height:80vh;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:5vw;position:relative}.title-art:after{content:'忍';position:absolute;right:8%;top:12%;font:clamp(180px,34vw,380px) Georgia;color:#e7c47c12;pointer-events:none}.storm-mark{font:900 clamp(34px,8vw,82px)/.95 Arial,sans-serif;letter-spacing:-.06em;text-shadow:3px 4px #000}.storm-mark span{display:block;color:#e7c47c;font-size:.48em;letter-spacing:.08em;margin-top:12px}.title-copy{margin:20px 0 34px;color:#d7c7a2;letter-spacing:.35em;font:12px Arial}.start-main{min-width:220px;min-height:54px;font-size:17px;letter-spacing:.22em}.footer-hint{margin-top:35px;color:#9da8b4;font:10px Arial;letter-spacing:.18em}.storm-modes{background:linear-gradient(110deg,#080e18ee,#14243af5),radial-gradient(circle at 80% 30%,#b57c3b33,transparent 35%);align-items:center}.mode-wrap{width:min(1000px,94vw);margin:auto;padding:24px}.storm-modes{width:100%;min-height:100%;}.mode-wrap h1{font:900 clamp(26px,5vw,48px) Arial;letter-spacing:.08em;margin:12px 0 28px;color:#f4ead4}.mode-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}.mode-list{display:grid;gap:10px}.mode-choice{display:flex;align-items:center;gap:16px;text-align:left;min-height:76px;background:linear-gradient(90deg,#1b2b40,#0b1424);border:1px solid #b89b6677;padding:14px 18px}.mode-choice:focus,.mode-choice:active{background:linear-gradient(90deg,#9b6138,#3b2d2a);outline:2px solid #e7c47c}.mode-choice b{font:700 22px Georgia;color:#e7c47c}.mode-choice span{flex:1;font:700 14px Arial;letter-spacing:.08em}.mode-choice small{display:block;margin-top:6px;font:11px Arial;color:#b8c4d0;letter-spacing:0}.mode-choice strong{font:28px Arial;color:#e7c47c}.mode-preview{min-height:250px;border:1px solid #c8a96866;background:radial-gradient(circle at 50% 35%,#d99c4a33,transparent 45%),#0b1424;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}.preview-symbol{font:100px Georgia;color:#e7c47c55}.preview-name{font:700 13px Arial;letter-spacing:.2em}.mode-preview p{font:12px Arial;color:#b8c4d0;line-height:1.5}.back-choice{margin-top:22px;background:transparent;border:0;color:#d8c18a}.mode-wrap .panel{max-height:none}@media(max-width:650px){.mode-layout{grid-template-columns:1fr}.mode-preview{min-height:130px}.preview-symbol{font-size:56px}.mode-choice{min-height:68px;padding:10px}.title-art{min-height:75vh}.storm-mark{font-size:clamp(32px,9vw,60px)}}
-/* STORM 1 inspired full-screen illustrated menu */
-#titleScreen{background:#17140c;align-items:center;justify-content:center}
-#titleScreen .title-art{position:absolute;inset:0 10%;overflow:hidden;background:radial-gradient(ellipse at 52% 42%,#f1ce66 0,#bd842b 48%,#4a3b1c 100%)}
-#titleScreen .title-art:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 20% 20%,transparent 0 35px,#f6df9b44 36px 40px,transparent 42px 78px),linear-gradient(180deg,#f2d77b22,#21170966)}
-#titleScreen .cloud{position:absolute;width:22%;height:14%;border:5px solid #f7e7b5;border-radius:50%;filter:drop-shadow(0 3px 2px #473313)}
-#titleScreen .cloud:before,#titleScreen .cloud:after{content:"";position:absolute;border:5px solid #f7e7b5;border-radius:50%;background:#d6b85b}
-#titleScreen .cloud:before{width:55%;height:85%;left:18%;top:-35%}#titleScreen .cloud:after{width:60%;height:80%;right:-10%;top:15%}
-#titleScreen .cloud.a{left:-5%;top:18%}#titleScreen .cloud.b{right:-6%;bottom:12%}#titleScreen .cloud.c{left:30%;bottom:9%;transform:scale(.7)}
-#titleScreen .brand{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:80%;text-align:center;font:900 clamp(28px,6vw,78px)/.9 Arial;color:#f5d46d;text-shadow:4px 5px #722c18,-2px -2px #fff;letter-spacing:-.06em}
-#titleScreen .brand span{display:block;font-size:1.5em;color:#fff;text-shadow:5px 6px #20334d,-2px -2px #9ac9e5;font-style:italic}
-#titleScreen .brand small{display:block;font-size:.2em;letter-spacing:.3em;margin-top:10px;color:#fff1c8}
-#titleScreen .hero{position:absolute;right:13%;bottom:7%;width:26%;height:65%;filter:drop-shadow(12px 12px 4px #291b0b88)}
-#titleScreen .hero i{position:absolute;display:block;background:#1b150d}
-#titleScreen .hero .torso{width:40%;height:48%;left:30%;bottom:8%;border-radius:35% 35% 12% 12%}
-#titleScreen .hero .head{width:28%;height:24%;left:36%;top:19%;border-radius:50%}
-#titleScreen .hero .hair{width:48%;height:30%;left:25%;top:10%;clip-path:polygon(0 100%,8% 25%,25% 60%,40% 0,55% 60%,76% 8%,100% 100%)}
-#titleScreen .hero .arm{width:15%;height:42%;left:17%;top:39%;transform:rotate(30deg);border-radius:30%}
-#titleScreen .hero .arm.right{left:67%;transform:rotate(-35deg)}
-#titleScreen .hero .leg{width:17%;height:30%;left:30%;bottom:0;transform:rotate(8deg)}
-#titleScreen .hero .leg.right{left:52%;transform:rotate(-8deg)}
-#titleScreen .touch-start{position:absolute;left:0;right:0;bottom:20%;border:0;background:transparent;color:#fff8df;text-align:center;font:bold clamp(18px,3.4vw,44px) Georgia;text-shadow:3px 4px #49300e;letter-spacing:.06em}
-#titleScreen .copy{position:absolute;left:4%;bottom:4%;font:bold clamp(8px,1vw,14px) Arial;color:#fff0c8;text-shadow:1px 2px #222;line-height:1.5}
-#modeSelect{background:#b78a36;align-items:stretch}
-#modeSelect:before{content:"";position:absolute;inset:0 10%;background:radial-gradient(ellipse at 50% 45%,#f1d16d,#bd8b30 62%,#665026);z-index:0}
-#modeSelect:after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 15% 18%,transparent 0 34px,#fff0bb44 35px 39px,transparent 41px 78px);pointer-events:none}
-#modeSelect .mode-wrap{position:relative;z-index:1;width:80%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:5% 3%}
-#modeSelect .eyebrow{display:none}
-#modeSelect h1{position:absolute;top:2%;left:3%;font:bold clamp(18px,3vw,38px) Georgia;color:#f2c34e;text-shadow:3px 3px #42270b}
-#modeSelect .mode-layout{display:block}
-#modeSelect .mode-list{display:none}
-#modeSelect .mode-preview{position:absolute;inset:0;background:transparent;border:0;display:block;min-height:0;padding:0;text-align:left}
-#modeSelect .preview-symbol{display:none}
-#modeSelect .preview-name{display:none}
-#modeSelect .mode-preview p{display:none}
-#modeSelect .mode-preview:before{content:attr(data-title);position:absolute;z-index:2;left:5%;top:30%;width:62%;white-space:pre-line;font:900 clamp(38px,8vw,105px)/.83 Arial;color:#fff;text-transform:uppercase;letter-spacing:-.07em;text-shadow:5px 7px #37220d,0 0 8px #8e5b19;transform:rotate(-4deg)}
-#modeSelect .mode-preview:after{content:"";position:absolute;right:10%;top:18%;width:28%;height:72%;background:#251809;clip-path:polygon(35% 0,58% 10%,68% 25%,95% 35%,76% 45%,70% 65%,83% 100%,57% 100%,46% 72%,33% 100%,12% 100%,25% 63%,16% 45%,0 37%,22% 30%,23% 13%)}
-#modeSelect .mode-desc{position:absolute;left:8%;right:8%;bottom:4%;height:8%;background:#241b0ddd;color:#fff4d7;display:flex;align-items:center;justify-content:center;text-align:center;font:bold clamp(10px,1.5vw,20px) Georgia;white-space:nowrap;overflow:hidden}
-#modeSelect .storm-nav{position:absolute;z-index:5;right:3%;top:42%;display:grid;gap:12px}
-#modeSelect .storm-nav button{border:0;background:transparent;color:#80f2ff;font:bold clamp(28px,4vw,50px) Arial;text-shadow:2px 3px #11616b;padding:0}
-#modeSelect #selectMode{position:absolute;z-index:6;right:2%;top:3%;background:#eee;color:#222;border:3px solid #333;border-radius:8px;padding:10px;font:bold 13px Arial}
-#modeSelect .mode-head{position:absolute;z-index:5;left:0;top:0;display:flex;align-items:center;gap:12px}
-#modeSelect .mode-head button{border:4px solid #d6a84c;border-radius:50%;background:radial-gradient(#fff0ad,#a85b1e);color:white;font:bold 32px Arial;width:clamp(44px,7vw,80px);height:clamp(44px,7vw,80px)}
-#modeSelect .mode-head strong{font:bold clamp(18px,3vw,38px) Georgia;color:#f5c74f;text-shadow:3px 3px #4b2b0b}
-#optionsScreen,#hub,#select{z-index:8}
-@media(max-width:650px){#titleScreen .title-art{inset:0 3%}#modeSelect .mode-wrap{width:94%}#modeSelect .mode-preview:before{font-size:clamp(32px,8vw,64px);top:33%}#modeSelect .mode-preview:after{right:4%;width:34%}}
-</style></head><body>
-<section id="titleScreen" class="screen active"><div class="title-art"><i class="cloud a"></i><i class="cloud b"></i><i class="cloud c"></i><div class="brand">NARUTO <span>ULTIMATE NINJA<br>STORM</span><small>THE WAY OF THE NINJA</small></div><div class="hero"><i class="torso"></i><i class="head"></i><i class="hair"></i><i class="arm"></i><i class="arm right"></i><i class="leg"></i><i class="leg right"></i></div><button id="startStorm" class="touch-start">» TOCA PARA JUGAR</button><div class="copy">©2002 MASASHI KISHIMOTO<br>©BANDAI NAMCO ENTERTAINMENT</div></div></section>
-<section id="modeSelect" class="screen storm-modes"><div class="mode-wrap"><div class="mode-head"><button id="backToTitle">↶</button><strong>Elegir Modo</strong></div><h1>SELECT MODE</h1><div class="mode-layout"><div class="mode-list"><button class="mode-choice" id="modeStory">ULTIMATE MISSION MODE</button><button class="mode-choice" id="modeFree">FREE BATTLE MODE</button><button class="mode-choice" id="modeOptions">OPTION MODE</button></div><div class="mode-preview" id="modePreview" data-title="MODO\nMISIÓN\nDEFINITIVA"><div class="preview-symbol">忍</div><div class="preview-name">NARUTO UZUMAKI</div><p>Escolha um modo para iniciar sua jornada ninja.</p></div></div><div class="mode-desc" id="modeDesc">Controla a Naruto en combates y minijuegos durante su aventura.</div><div class="storm-nav"><button id="prevMode">▲</button><button id="nextMode">▼</button></div><button id="selectMode">CONFIRMAR</button></div></section>
-<section id="optionsScreen" class="screen storm-modes"><div class="mode-wrap"><div class="eyebrow">OPTION MODE</div><h1>CONFIGURAÇÕES</h1><div class="panel"><p>CONTROLES</p><p class="muted">Movimento: direcional na tela ou WASD</p><p class="muted">Ataque: botão ATAQUE ou J • Jutsu: botão JUTSU ou K</p><p class="muted">Pulo: botão PULO ou Espaço • Dash: botão DASH ou Shift</p><button id="optionsBack">VOLTAR</button></div></div></section>
-<section id="hub" class="screen"><div class="wrap"><div class="panel"><div class="eyebrow">MODO MISSÃO SUPREMA • VILA OCULTA DA FOLHA</div><h1 style="margin:8px 0">VILA DA FOLHA</h1><p class="muted">Explore a vila, visite os pontos de missão e avance pela história clássica de Naruto. Use o direcional para caminhar.</p><div class="split"><div><span class="pill">CAPÍTULOS PRINCIPAIS</span><div class="list" id="missions" style="margin-top:10px"></div></div><div><span class="pill">ATIVIDADES DA VILA</span><div class="list" style="margin-top:10px"><button class="mission" id="exploreBtn">EXPLORAR A VILA <small>Movimentação livre em 3D</small></button><button class="mission" id="trainingBtn">CAMPO DE TREINAMENTO <small>Pratique seus combos</small></button><button class="mission" id="backTitle">VOLTAR AO MENU</button></div><p class="muted" id="missionInfo">Escolha uma missão para começar.</p></div></div></div></div></section>
-<section id="select" class="screen"><div class="wrap"><div class="panel"><div class="eyebrow">SELEÇÃO DE NINJA</div><h1 style="margin:8px 0">ESCOLHA SEU PERSONAGEM</h1><p class="muted">Elenco inicial inspirado no primeiro jogo. Os lutadores ainda usam modelos procedurais temporários.</p><div id="roster" class="grid"></div><p id="fighterInfo" class="muted">Naruto Uzumaki selecionado.</p><div class="actions"><button class="primary" id="confirmFighter">CONFIRMAR</button><button id="cancelSelect">VOLTAR</button></div></div></div></section>
-<div id="game"><div class="hud"><div class="top"><div class="meter">JOGADOR • <span id="playerName">NARUTO</span><div class="track"><div class="fill" id="hp"></div></div><div class="track"><div class="fill chakra" id="cp"></div></div></div><div class="meter" style="text-align:right">ADVERSÁRIO<div class="track"><div class="fill enemy" id="ehp"></div></div></div></div><div class="stage" id="stage">VILA OCULTA DA FOLHA</div><button class="pause" id="pause">PAUSAR</button><div class="quest" id="quest">MISSÃO: Explore a vila</div><div class="stick" id="stick"></div><div class="controls"><button id="jump">PULO</button><button id="dash">DASH</button><button id="guard">DEFESA</button><button id="hit">ATAQUE</button><button id="charge">CHAKRA</button><button class="primary" id="special">JUTSU</button><button id="shuriken">SHURIKEN</button><button id="support">SUPORTE</button><button id="sub">SUBSTITUIR</button></div><div class="toast" id="toast">Explore e pratique seus movimentos</div><div class="overlay" id="overlay"><div class="panel"><div class="eyebrow">FIM DA BATALHA</div><h1 id="result">VITÓRIA</h1><p class="muted" id="resultText">Missão concluída.</p><button class="primary" id="retry">JOGAR NOVAMENTE</button><button id="returnHub">VOLTAR À VILA</button></div></div></div></div>
-<script>
-(function(){
- const $=id=>document.getElementById(id);
- const show=id=>{['titleScreen','modeSelect','optionsScreen','hub','select'].forEach(x=>$(x).classList.toggle('active',x===id));$('game').style.display='none'};
- $('modeStory').addEventListener('click',()=>{const m=$('missions');m.innerHTML='';[['País das Ondas','Zabuza e Haku'],['Exame Chunin','Floresta da Morte'],['Invasão de Konoha','O ataque à Folha'],['Busca por Tsunade','A sannin lendária'],['Resgate de Sasuke','Vale do Fim']].forEach((x,i)=>{const b=document.createElement('button');b.className='mission';b.textContent=(i+1)+'. '+x[0]+' • '+x[1];b.addEventListener('click',()=>{const info=$('missionInfo');info.textContent='A missão foi selecionada. O motor 3D precisa estar carregado para iniciar a batalha.'});m.append(b)});show('hub')});
- $('modeFree').addEventListener('click',()=>show('select'));
- $('modeOptions').addEventListener('click',()=>show('optionsScreen'));
- $('optionsBack').addEventListener('click',()=>show('modeSelect'));
- $('cancelSelect').addEventListener('click',()=>show('modeSelect'));
- $('backTitle').addEventListener('click',()=>show('modeSelect'));
- $('exploreBtn').addEventListener('click',()=>{$('missionInfo').textContent='O modo de exploração precisa do motor 3D carregado.'});
- $('trainingBtn').addEventListener('click',()=>show('select'));
- $('confirmFighter').addEventListener('click',()=>{$('fighterInfo').textContent='Personagem selecionado. Se a batalha não abrir, recarregue a página para tentar carregar o motor 3D.'});
-})();
-</script>
+:root{--gold:#f0cb70;--gold2:#b77b2e;--ink:#171c29;--cream:#fff0c8;--red:#a94832}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100f0b;color:#fff;font-family:Georgia,serif}button{font:700 14px Georgia,serif;color:var(--cream);background:#182235;border:2px solid #d3ad5e;padding:12px 16px;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(1.35);transform:scale(.98)}button:focus-visible{outline:3px solid #fff2a8;outline-offset:3px}.screen{position:absolute;inset:0;display:none;overflow:hidden}.screen.active{display:flex}
+#title{align-items:center;justify-content:center;background:#17140c}
+.title-bg{position:absolute;inset:0 8%;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#f7d978 0,#bd862d 49%,#45331a 100%)}
+.title-bg:before,.title-bg:after{content:"";position:absolute;inset:0;pointer-events:none}
+.title-bg:before{background:repeating-radial-gradient(ellipse at 20% 18%,transparent 0 32px,#fff0bd55 34px 39px,transparent 41px 76px),linear-gradient(180deg,#f7e7a122,#1a100a77)}
+.title-bg:after{background:linear-gradient(90deg,#100e0bcc,transparent 13%,transparent 87%,#100e0bcc)}
+.cloud{position:absolute;width:210px;height:85px;border:5px solid #fff0c4;border-radius:55%;filter:drop-shadow(0 4px 3px #49320d);opacity:.9}
+.cloud:before,.cloud:after{content:"";position:absolute;border:5px solid #fff0c4;border-radius:50%;background:#d9b75c}
+.cloud:before{width:55%;height:90%;left:15%;top:-42%}.cloud:after{width:55%;height:85%;right:-12%;top:8%}
+.c1{left:-50px;top:25%}.c2{right:-70px;bottom:15%}.c3{left:32%;bottom:5%;transform:scale(.75)}
+.title-logo{position:absolute;top:7%;left:50%;transform:translateX(-50%);width:90%;text-align:center;font:1000 clamp(35px,8vw,94px)/.88 Arial,sans-serif;letter-spacing:-.07em;color:#f6d36f;text-shadow:4px 5px #6d2a14,-2px -2px #fff}
+.title-logo span{display:block;font-size:1.24em;font-style:italic;color:#f7f6e9;text-shadow:5px 6px #1e344e,-2px -2px #8bc2df}
+.title-logo small{display:block;margin-top:12px;font:700 clamp(9px,1.5vw,15px) Arial;letter-spacing:.42em;color:#fff1c7;text-shadow:1px 2px #34200c}
+.hero-sil{position:absolute;right:13%;bottom:7%;width:27%;height:58%;filter:drop-shadow(10px 12px 4px #21170c99)}
+.hero-sil i{position:absolute;display:block;background:#21170d}
+.hero-sil .body{width:43%;height:47%;left:28%;bottom:7%;border-radius:35% 35% 13% 13%}
+.hero-sil .head{width:30%;height:22%;left:35%;top:20%;border-radius:50%}
+.hero-sil .hair{width:52%;height:29%;left:24%;top:12%;clip-path:polygon(0 100%,8% 23%,25% 58%,39% 0,55% 60%,75% 8%,100% 100%)}
+.hero-sil .arm{width:16%;height:39%;left:13%;top:40%;transform:rotate(28deg);border-radius:30%}
+.hero-sil .arm.r{left:70%;transform:rotate(-30deg)}
+.hero-sil .leg{width:18%;height:29%;left:27%;bottom:0;transform:rotate(8deg)}
+.hero-sil .leg.r{left:54%;transform:rotate(-8deg)}
+#start{position:absolute;left:0;right:0;bottom:19%;border:0;background:transparent;color:#fff7df;text-align:center;font:bold clamp(22px,4vw,44px) Georgia;text-shadow:3px 4px #49300e;letter-spacing:.05em}
+.copy{position:absolute;left:4%;bottom:3%;font:bold 10px Arial;color:#fff0c8;line-height:1.6}
+#mode{align-items:stretch;justify-content:center;background:#3e2c12}
+.mode-bg{position:absolute;inset:0 8%;background:radial-gradient(ellipse at 48% 42%,#f5d879,#b9812c 64%,#59421c)}
+.mode-bg:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 18% 18%,transparent 0 32px,#fff0b955 34px 39px,transparent 41px 78px)}
+.mode-header{position:absolute;z-index:5;left:3%;top:2%;display:flex;align-items:center;gap:12px}
+.roundback{width:clamp(48px,7vw,78px);height:clamp(48px,7vw,78px);border-radius:50%;padding:0;font:900 34px Arial;background:radial-gradient(#fff0ad,#9f541d);border:5px solid #e7bb62}
+.mode-header strong{font:bold clamp(20px,3.4vw,38px) Georgia;color:#ffd65d;text-shadow:3px 3px #4b2b0b}
+.mode-title{position:absolute;z-index:2;left:7%;top:31%;width:60%;font:1000 clamp(34px,8vw,100px)/.86 Arial;color:white;letter-spacing:-.075em;text-transform:uppercase;text-shadow:5px 7px #37220d,0 0 10px #8e5b19;white-space:pre-line;transform:rotate(-4deg);pointer-events:none}
+.mode-figure{position:absolute;right:10%;top:18%;width:30%;height:70%;background:#241808;clip-path:polygon(35% 0,58% 10%,68% 25%,95% 35%,76% 45%,70% 65%,83% 100%,57% 100%,46% 72%,33% 100%,12% 100%,25% 63%,16% 45%,0 37%,22% 30%,23% 13%);filter:drop-shadow(10px 8px 0 #65400e)}
+.mode-desc{position:absolute;z-index:3;left:7%;right:7%;bottom:4%;height:9%;padding:6px 12px;background:#241b0ddd;color:#fff4d7;display:flex;align-items:center;justify-content:center;text-align:center;font:bold clamp(10px,1.5vw,18px) Georgia;overflow:hidden}
+.mode-nav{position:absolute;z-index:6;right:3%;top:39%;display:grid;gap:16px}
+.mode-nav button{border:0;background:transparent;color:#9bf4ff;font:900 clamp(34px,5vw,54px) Arial;text-shadow:2px 3px #11616b;padding:0}
+.mode-confirm{position:absolute;z-index:6;right:2.5%;top:3%;background:#f4e9ca;color:#2a1c0d;border:3px solid #563a1b;border-radius:7px;padding:12px 16px}
+#missions,#rosterScreen,#options{align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#b18a44,#332719 80%)}
+.menu-panel{position:relative;z-index:2;width:min(960px,94vw);max-height:92vh;overflow:auto;padding:clamp(16px,3vw,30px);background:linear-gradient(135deg,#18283beF,#0a1323f7);border:2px solid #d5b46d;box-shadow:0 18px 70px #000b}
+.menu-panel h1{margin:8px 0 14px;font:900 clamp(24px,4vw,42px) Arial;color:#f4d58d;letter-spacing:.04em}
+.eyebrow{font:700 10px Arial;letter-spacing:.25em;color:#e8c77d}.desc{font:13px/1.55 Arial;color:#c6ced7}
+.list{display:grid;gap:8px;margin-top:14px}
+.choice{width:100%;min-height:62px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#263c55,#101a2b);border:1px solid #c8a96888}
+.choice small{display:block;margin-top:5px;color:#b8c4d0;font:11px Arial}.choice b{color:#f2cf7d;font:22px Georgia}
+.roster{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:15px}
+.fighter{min-height:64px;text-align:center;padding:8px 5px;font:700 11px Arial;background:linear-gradient(135deg,#263c55,#101a2b)}
+.fighter.selected{border:3px solid #f6d47d;background:linear-gradient(135deg,#986b36,#29364b)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.primary{background:linear-gradient(120deg,#f1d17e,#b65031);color:#21170d;border:2px solid #ffe7a5}
+#game{position:absolute;inset:0;display:none;background:#8ea9b2;z-index:10}#game canvas{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;inset:0;pointer-events:none;font-family:Arial,sans-serif}
+.hud-top{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;gap:10px}
+.barbox{width:min(37vw,300px);padding:9px 11px;background:#111b2beF;border:2px solid #d8bd80;color:#fff;font:700 10px Arial;letter-spacing:.13em}
+.bar{height:10px;background:#542e35;margin-top:6px;border:1px solid #ffffff33}.fill{height:100%;width:100%;background:linear-gradient(90deg,#ffb45c,#c53836)}.chakra{background:linear-gradient(90deg,#81e8ff,#2878e5)}
+.stage{position:absolute;top:78px;left:50%;transform:translateX(-50%);padding:9px 15px;background:#111b2beF;border:1px solid #d8bd80;color:#f6e4bb;font:700 10px Arial;letter-spacing:.16em;white-space:nowrap}
+.pause{position:absolute;top:10px;left:50%;transform:translateX(-50%);pointer-events:auto}
+.joy{position:absolute;bottom:18px;left:18px;width:116px;height:116px;border:3px solid #ffffff99;border-radius:50%;background:#dce8f022;pointer-events:auto;touch-action:none}
+.joy:after{content:"";position:absolute;width:44px;height:44px;left:33px;top:33px;border-radius:50%;background:#fff9;box-shadow:0 3px 12px #0005}
+.pad{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,66px);gap:7px;pointer-events:auto}
+.pad button{width:66px;height:52px;padding:2px;font:900 9px Arial;background:#111b2bf2;border:1px solid #d2b16c}
+.pad .primary{background:linear-gradient(135deg,#f0d17e,#b64b30);color:#21170d}
+.hint{position:absolute;left:12px;bottom:12px;padding:9px 12px;background:#111b2beF;border-left:3px solid #e8c77d;font:10px Arial;max-width:42vw;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);padding:9px 14px;background:#101a2beF;border:1px solid #d8bd80;font:11px Arial;pointer-events:none;white-space:nowrap}
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#070b12c9;pointer-events:auto}
+.overlay .menu-panel{text-align:center;width:min(440px,90vw)}
+@media(max-width:700px){.title-bg{inset:0 2%}.title-logo{top:10%}.hero-sil{right:7%;width:34%;height:48%;bottom:14%}.mode-bg{inset:0 2%}.mode-title{left:5%;top:34%;width:66%;font-size:clamp(30px,8vw,62px)}.mode-figure{right:4%;width:34%;top:22%;height:65%}.mode-desc{left:4%;right:4%;bottom:3%;height:10%;white-space:normal}.roster{grid-template-columns:repeat(3,minmax(0,1fr))}.pad{grid-template-columns:repeat(3,54px);right:7px;bottom:8px;gap:5px}.pad button{width:54px;height:47px;font-size:8px}.joy{width:98px;height:98px;left:9px;bottom:10px}.joy:after{width:38px;height:38px;left:27px;top:27px}.barbox{padding:6px;font-size:8px}.stage{top:69px;font-size:8px}.toast{bottom:132px}}
+</style>
+</head>
+<body>
+<section id="title" class="screen active">
+ <div class="title-bg"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
+ <div class="title-logo">NARUTO <span>ULTIMATE NINJA<br>STORM</span><small>THE WAY OF THE NINJA</small></div>
+ <div class="hero-sil"><i class="body"></i><i class="head"></i><i class="hair"></i><i class="arm"></i><i class="arm r"></i><i class="leg"></i><i class="leg r"></i></div>
+ <button id="start" »>» TOCA PARA JOGAR</button><div class="copy">FAN PROJECT • EXPERIÊNCIA ORIGINAL PARA NAVEGADOR</div></div>
+</section>
+<section id="mode" class="screen">
+ <div class="mode-bg"></div><div class="mode-header"><button class="roundback" id="modeBack">↶</button><strong>Elegir Modo</strong></div>
+ <div class="mode-title" id="modeTitle">MODO<br>MISSÃO<br>DEFINITIVA</div><div class="mode-figure"></div>
+ <div class="mode-desc" id="modeDesc">Explore a Vila da Folha e avance pelas missões da história.</div>
+ <div class="mode-nav"><button id="modePrev">▲</button><button id="modeNext">▼</button></div><button class="mode-confirm" id="modeConfirm">CONFIRMAR</button>
+</section>
+<section id="missions" class="screen"><div class="menu-panel"><div class="eyebrow">ULTIMATE MISSION MODE</div><h1>MISSÕES DA HISTÓRIA</h1><p class="desc">Escolha uma missão para iniciar a batalha. Esta versão é um protótipo jogável e o conteúdo será ampliado por capítulos.</p><div class="list" id="missionList"></div><div class="actions"><button id="missionBack">VOLTAR</button></div></div></section>
+<section id="rosterScreen" class="screen"><div class="menu-panel"><div class="eyebrow">FREE BATTLE MODE</div><h1>ESCOLHA SEU NINJA</h1><p class="desc">Selecione seu personagem. Depois escolha o adversário para começar.</p><div class="roster" id="roster"></div><p class="desc" id="fighterInfo">Naruto Uzumaki selecionado.</p><div class="actions"><button class="primary" id="fightNow">ESCOLHER ADVERSÁRIO</button><button id="rosterBack">VOLTAR</button></div></div></section>
+<section id="opponentScreen" class="screen"><div class="menu-panel"><div class="eyebrow">FREE BATTLE MODE</div><h1>ESCOLHA O ADVERSÁRIO</h1><div class="roster" id="opponents"></div><p class="desc" id="opponentInfo">Escolha quem enfrentará seu ninja.</p><div class="actions"><button class="primary" id="beginFree">INICIAR LUTA</button><button id="opponentBack">VOLTAR</button></div></div></section>
+<section id="options" class="screen"><div class="menu-panel"><div class="eyebrow">OPTION MODE</div><h1>OPÇÕES</h1><p class="desc">Controles de batalha</p><p class="desc">Movimento: direcional na tela ou WASD / setas</p><p class="desc">Ataque: J ou botão ATAQUE • Jutsu: K ou botão JUTSU</p><p class="desc">Pulo: Espaço • Dash: Shift • Shuriken: L • Substituição: U</p><p class="desc">Defesa: segure E ou o botão DEFESA. Chakra: segure C ou toque CHAKRA.</p><div class="actions"><button id="optionsBack">VOLTAR</button></div></div></section>
+<div id="game">
+ <div class="hud"><div class="hud-top"><div class="barbox">JOGADOR • <span id="playerName">NARUTO</span><div class="bar"><div class="fill" id="hp"></div></div><div class="bar"><div class="fill chakra" id="cp"></div></div></div><div class="barbox" style="text-align:right">ADVERSÁRIO • <span id="enemyName">CPU</span><div class="bar"><div class="fill" id="ehp"></div></div></div></div>
+ <div class="stage" id="stage">ARENA DA FOLHA</div><button class="pause" id="pause">PAUSAR</button>
+ <div class="hint" id="hint">BATALHA LIVRE • DERROTE O ADVERSÁRIO</div><div class="joy" id="joy"></div>
+ <div class="pad"><button id="jump">PULO</button><button id="dash">DASH</button><button id="guard">DEFESA</button><button id="attack">ATAQUE</button><button id="charge">CHAKRA</button><button class="primary" id="jutsu">JUTSU</button><button id="shuriken">SHURIKEN</button><button id="support">SUPORTE</button><button id="sub">SUBSTITUIR</button></div>
+ <div class="toast" id="toast">Prepare-se!</div>
+ <div class="overlay" id="overlay"><div class="menu-panel"><div class="eyebrow">BATALHA FINALIZADA</div><h1 id="result">VITÓRIA</h1><p class="desc" id="resultText">O combate terminou.</p><div class="actions" style="justify-content:center"><button class="primary" id="retry">JOGAR NOVAMENTE</button><button id="toModes">MENU PRINCIPAL</button></div></div></div>
+</div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=id=>document.getElementById(id);
-const fighters=[['Naruto Uzumaki',0xe87925,0x17243a],['Sasuke Uchiha',0x354b70,0x171b2a],['Sakura Haruno',0xc94d60,0x6a263b],['Kakashi Hatake',0x52657a,0x26303b],['Iruka Umino',0x75553c,0x242a37],['Rock Lee',0x347b4d,0x17261e],['Neji Hyuga',0xb8c7d8,0x354052],['Tenten',0x9a6049,0x263b45],['Might Guy',0x28774c,0x17261e],['Shikamaru Nara',0x526b48,0x1b2531],['Choji Akimichi',0x8e4b4d,0x202b3b],['Ino Yamanaka',0xc6a4a0,0x5c3442],['Kiba Inuzuka',0x7a4436,0x20232c],['Shino Aburame',0x33495b,0x161f2a],['Hinata Hyuga',0x9bafc9,0x343e58],['Gaara',0x9b493d,0x482c28],['Temari',0xd2b36e,0x4b5364],['Kankuro',0x6e5367,0x272d3c],['Orochimaru',0xd5c6ae,0x302b35],['Jiraiya',0xb94d37,0x403a3a],['Tsunade',0xd6b88b,0x4c7a5a],['Kabuto Yakushi',0x9c9eaa,0x344357],['Haku',0x8eb8bd,0x40556b],['Zabuza Momochi',0x56616b,0x28303a],['Kimimaro',0xb9b6a8,0x34303a]];
-const chapters=[['País das Ondas','O confronto com Zabuza e Haku','Zabuza Momochi'],['Exame Chunin','A prova da Floresta da Morte','Orochimaru'],['Invasão de Konoha','A batalha que ameaça a Folha','Gaara'],['Busca por Tsunade','O retorno da lendária sannin','Kabuto Yakushi'],['Resgate de Sasuke','A perseguição ao Vale do Fim','Sasuke Uchiha']];
-let selected=0,mode='hub',chapter=0,renderer,scene,camera,clock,player,enemy,pRig,eRig,paused=false,guard=false,move={x:0,z:0},hp=100,cp=65,ehp=100,combo=0,attackCd=0,enemyCd=1,air=false,vy=0,anim='idle',animT=0,toastT=0,particles=[],projectiles=[],assistT=0,arenaKind='village',hubPoint=0,started=false;
-function show(id){['titleScreen','modeSelect','optionsScreen','hub','select'].forEach(x=>$(x).classList.toggle('active',x===id));if(renderer){renderer.setAnimationLoop(null);renderer.dispose();renderer.domElement.remove();renderer=null}$('game').style.display='none'}
-function say(t){$('toast').textContent=t;toastT=2.4}
-function buildRoster(){let root=$('roster');root.innerHTML='';fighters.forEach((f,i)=>{let b=document.createElement('button');b.className='fighter'+(i===selected?' selected':'');b.textContent=f[0];b.onclick=()=>{selected=i;buildRoster();$('fighterInfo').textContent=f[0]+' selecionado. Aparência e conjunto individual serão refinados.'};root.append(b)})}
-function buildMissions(){let root=$('missions');chapters.forEach((c,i)=>{let b=document.createElement('button');b.className='mission';b.innerHTML='<span>'+(i+1).toString().padStart(2,'0')+' • '+c[0]+'<small>'+c[1]+'</small></span><span>›</span>';b.onclick=()=>{chapter=i;$('missionInfo').textContent='Missão selecionada: '+c[0]+'. Inicie para enfrentar '+c[2]+'.';startBattle()};root.append(b)})}
-function mat(color,rough=.8,metal=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal})}
-function mesh(p,g,m,pos){let o=new THREE.Mesh(g,m);o.position.set(...pos);p.add(o);return o}
-function makeRig(col,hair,scale=1,name='Ninja'){
- let root=new THREE.Group();root.scale.setScalar(scale);
- const toon=(color)=>new THREE.MeshToonMaterial({color});
- let cloth=toon(col),skin=toon(0xe9b58e),hairMat=toon(hair),dark=toon(0x202735),metal=new THREE.MeshToonMaterial({color:0xb9c8d2,gradientMap:null}),red=toon(0xb33c31),white=toon(0xe7e6df);
- function part(parent,geo,material,pos){let o=new THREE.Mesh(geo,material);o.position.set(...pos);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
- let hips=new THREE.Group();hips.position.y=.76;root.add(hips);
- let torso=new THREE.Group();torso.position.y=.43;hips.add(torso);
- part(torso,new THREE.CapsuleGeometry(.32,.52,5,12),cloth,[0,0,0]);
- part(torso,new THREE.BoxGeometry(.53,.18,.16),dark,[0,.19,.19]);
- part(torso,new THREE.BoxGeometry(.57,.12,.42),red,[0,-.2,-.01]);
- let neck=part(torso,new THREE.CylinderGeometry(.12,.14,.18,10),skin,[0,.38,0]);
- let head=new THREE.Group();head.position.set(0,.69,.015);torso.add(head);
- part(head,new THREE.SphereGeometry(.265,24,18),skin,[0,0,0]);
- // ears, eyes and brow create a readable anime face
- for(let s of [-1,1]){
-  part(head,new THREE.SphereGeometry(.065,10,8),skin,[s*.26,-.015,0]);
-  part(head,new THREE.SphereGeometry(.035,10,8),white,[s*.105,.015,.239]);
-  part(head,new THREE.SphereGeometry(.018,8,8),dark,[s*.105,.012,.269]);
-  let brow=part(head,new THREE.BoxGeometry(.095,.025,.025),hairMat,[s*.105,.075,.247]);brow.rotation.z=s*-.12;
- }
- part(head,new THREE.BoxGeometry(.48,.09,.12),dark,[0,.17,-.01]);
- part(head,new THREE.BoxGeometry(.45,.105,.08),metal,[0,.17,.055]);
- part(head,new THREE.BoxGeometry(.13,.055,.012),dark,[0,.17,.102]);
- // distinct spiky hair silhouette
- for(let i=0;i<(name.includes('Shikamaru')?7:13);i++){let a=i/(name.includes('Shikamaru')?7:13)*Math.PI*2;let spike=part(head,new THREE.ConeGeometry(.075+(i%3)*.012,.25+(i%4)*.045,5),hairMat,[Math.cos(a)*.19,.27+((i%3)*.025),Math.sin(a)*.17]);spike.rotation.z=Math.cos(a)*-.48;spike.rotation.x=Math.sin(a)*.48}\n if(name.includes('Shikamaru')){let pony=part(head,new THREE.CapsuleGeometry(.055,.36,4,8),hairMat,[0,.38,-.29]);pony.rotation.x=-.9;for(let s of [-1,1])part(head,new THREE.BoxGeometry(.045,.18,.045),hairMat,[s*.17,.28,-.13]);}\n if(name.includes('Naruto')){for(let s of [-1,1])for(let k=0;k<3;k++)part(head,new THREE.BoxGeometry(.055,.012,.012),dark,[s*(.16+k*.025),-.07-k*.045,.25]);}\n if(name.includes('Sasuke')){let fringe=part(head,new THREE.ConeGeometry(.12,.38,5),hairMat,[0,.22,.18]);fringe.rotation.x=-.45;}\n if(name.includes('Kakashi')){let mask=part(head,new THREE.BoxGeometry(.36,.17,.08),dark,[0,-.12,.21]);mask.rotation.x=-.12;}
- let arms=[],legs=[];
- for(let s of [-1,1]){
-  let shoulder=new THREE.Group();shoulder.position.set(s*.36,.22,0);torso.add(shoulder);
-  part(shoulder,new THREE.SphereGeometry(.145,12,10),cloth,[0,0,0]);
-  part(shoulder,new THREE.CapsuleGeometry(.105,.34,5,10),cloth,[s*.015,-.22,.015]);
-  part(shoulder,new THREE.SphereGeometry(.105,12,10),skin,[s*.02,-.43,.06]);arms.push(shoulder);
-  let leg=new THREE.Group();leg.position.set(s*.17,-.28,0);hips.add(leg);
-  part(leg,new THREE.CapsuleGeometry(.125,.34,5,10),dark,[0,-.19,0]);
-  part(leg,new THREE.BoxGeometry(.22,.12,.34),dark,[0,-.39,.09]);
-  let band=part(leg,new THREE.CylinderGeometry(.13,.13,.08,10),cloth,[0,-.08,0]);legs.push(leg)
- }
- // character-specific waist pouch and back scroll
- part(hips,new THREE.BoxGeometry(.19,.22,.12),dark,[.27,.02,-.12]);
- let scroll=part(hips,new THREE.CylinderGeometry(.085,.085,.52,12),red,[-.32,.04,-.23]);scroll.rotation.z=Math.PI/2;
- let shadow=part(root,new THREE.CircleGeometry(.46,24),new THREE.MeshBasicMaterial({color:0x101820,transparent:true,opacity:.28}),[0,.018,0]);shadow.rotation.x=-Math.PI/2;
- return {root,torso,head,arms,legs,cloth,baseColor:col};
-}
-function tree(x,z){let h=2.6+Math.random()*1.8;mesh(scene,new THREE.CylinderGeometry(.17,.27,h,7),mat(0x60432e),[x,h/2,z]);let crown=mesh(scene,new THREE.IcosahedronGeometry(1.25,1),new THREE.MeshToonMaterial({color:Math.random()>.5?0x3e784b:0x326648}),[x,h+1,z]);crown.scale.set(1.2,1,1.15)}
-function building(x,z,w,h,color,roofColor){
- let wall=mesh(scene,new THREE.BoxGeometry(w,h,w*.82),new THREE.MeshToonMaterial({color}),[x,h/2,z]);
- let roof=mesh(scene,new THREE.ConeGeometry(w*.82,1.25,4),new THREE.MeshToonMaterial({color:roofColor}),[x,h+.55,z]);roof.rotation.y=Math.PI/4;
- for(let s of [-1,1]){mesh(scene,new THREE.BoxGeometry(.13,h*.78,.12),mat(0x694b35),[x+s*w*.34,h*.42,z+w*.42]);}
- mesh(scene,new THREE.BoxGeometry(w*.22,h*.46,.08),mat(0x503a30),[x,h*.25,z+w*.42+.05]);
- mesh(scene,new THREE.BoxGeometry(w*.34,.12,.1),mat(0xeee0c4),[x,h*.7,z+w*.42+.08]);
- return wall;
-}
-function buildStage(kind){
- arenaKind=kind;scene=new THREE.Scene();scene.background=new THREE.Color(kind==='village'?0x9bc3d4:0x9bb8c4);scene.fog=new THREE.Fog(scene.background,34,95);
- camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,180);
- renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.45));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('game').prepend(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xe9f4ff,0x665442,2.25));
- let sun=new THREE.DirectionalLight(0xffe4bd,2.6);sun.position.set(-14,24,13);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
- let ground=mesh(scene,new THREE.PlaneGeometry(150,150),new THREE.MeshToonMaterial({color:kind==='village'?0x9a927f:0x8e947d}),[0,-.03,0]);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;
- if(kind==='village'){
-  // Konoha's main avenue, raised stone sidewalks and recognizable village silhouettes
-  let road=mesh(scene,new THREE.PlaneGeometry(11,90),new THREE.MeshToonMaterial({color:0xb6a98e}),[0,.006,-13]);road.rotation.x=-Math.PI/2;
-  for(let s of [-1,1]){let curb=mesh(scene,new THREE.BoxGeometry(.35,.22,90),mat(0x766d5d),[s*5.65,.11,-13]);}
-  for(let z=-44;z<12;z+=7){for(let s of [-1,1])building(s*(9+Math.random()*3),z,4+Math.random()*2,3.3+Math.random()*2,s===-1?0xd6bd91:0xc8b18a,[0x6d5147,0x435a67,0x765a4b][Math.floor(Math.random()*3)])}
-  // Hokage mountain silhouette
-  for(let i=0;i<5;i++){let cliff=mesh(scene,new THREE.ConeGeometry(8+i*.4,13+i%2*3,5),new THREE.MeshToonMaterial({color:[0x8a8b83,0x9b9482,0x7b8b82,0xa18f7c,0x7e8d87][i]}),[-25+i*12,6,-38]);cliff.rotation.z=.12}
-  // village gate and red lanterns
-  for(let s of [-1,1])mesh(scene,new THREE.CylinderGeometry(.28,.38,5,10),mat(0x70472f),[s*5.5,2.5,8]);
-  mesh(scene,new THREE.BoxGeometry(13,.55,.65),new THREE.MeshToonMaterial({color:0x9e4938}),[0,5.05,8]);
-  mesh(scene,new THREE.BoxGeometry(11,.25,.8),mat(0x49372f),[0,5.45,8]);
-  for(let i=0;i<10;i++)tree((Math.random()-.5)*55,-10-Math.random()*42);
-  // lamps and signposts along the avenue
-  for(let z=-30;z<5;z+=12)for(let s of [-1,1]){mesh(scene,new THREE.CylinderGeometry(.07,.1,2.2,8),mat(0x49372f),[s*6.4,1.1,z]);mesh(scene,new THREE.BoxGeometry(.5,.55,.5),new THREE.MeshToonMaterial({color:0xe5b96d}),[s*6.4,2.25,z])}
- }else{
-  // Forest-edge battle stage: layered terrain, rock outcrops and a readable arena floor.
-  let floor=mesh(scene,new THREE.CircleGeometry(15,64),new THREE.MeshToonMaterial({color:0xa89a7e}),[0,.012,0]);floor.rotation.x=-Math.PI/2;
-  let ring=mesh(scene,new THREE.RingGeometry(14.8,15.05,64),new THREE.MeshBasicMaterial({color:0xcba95f,side:THREE.DoubleSide}),[0,.025,0]);ring.rotation.x=-Math.PI/2;
-  for(let i=0;i<34;i++){let a=i/34*Math.PI*2,r=20+(i%4)*1.8,h=3+(i%5)*.55;let trunk=mesh(scene,new THREE.CylinderGeometry(.18,.34,h,8),mat(0x59402e),[Math.cos(a)*r,h/2,Math.sin(a)*r]);let crown=mesh(scene,new THREE.IcosahedronGeometry(1.75+(i%3)*.22,1),new THREE.MeshToonMaterial({color:[0x315f46,0x47764d,0x527b4b][i%3]}),[Math.cos(a)*r,h+1.15,Math.sin(a)*r]);crown.scale.set(1.15,1.1,1.05)}
-  for(let i=0;i<13;i++){let a=i/13*Math.PI*2,r=13+(i%3)*1.5;let rock=mesh(scene,new THREE.DodecahedronGeometry(1.05+(i%3)*.35,0),new THREE.MeshToonMaterial({color:[0x6d746e,0x817d70,0x5f6d68][i%3]}),[Math.cos(a)*r,.55,Math.sin(a)*r]);rock.rotation.set(i*.3,i*.8,i*.2)}
-  for(let i=0;i<30;i++){let x=(Math.random()-.5)*25,z=(Math.random()-.5)*25;if(Math.hypot(x,z)>8){let grass=mesh(scene,new THREE.ConeGeometry(.12,.45,4),new THREE.MeshToonMaterial({color:i%2?0x557b48:0x789052}),[x,.2,z]);grass.rotation.z=(Math.random()-.5)*.5}}
-  // distant layered hills close the horizon instead of an empty skybox.
-  for(let i=0;i<9;i++){let hill=mesh(scene,new THREE.ConeGeometry(7+i%3,8+i%4,7),new THREE.MeshToonMaterial({color:[0x71866c,0x879078,0x657b70][i%3]}),[-34+i*8,3,-34]);hill.rotation.z=.16}
- }
- let c=fighters[selected];pRig=makeRig(c[1],c[2],1,c[0]);player=pRig.root;player.position.set(0,0,kind==='village'?4:3);scene.add(player);
- if(kind!=='village'){let ec=fighters.find(f=>f[0]===chapters[chapter][2])||fighters[1];eRig=makeRig(ec[1],ec[2],chapter===2?1.25:1,ec[0]);enemy=eRig.root;enemy.position.set(2,0,-2);scene.add(enemy)}else{enemy=null;
-  // villagers as ambient silhouettes along the square
-  for(let i=0;i<9;i++){let npc=makeRig([0x536d7b,0x8a624b,0x6d7960][i%3],[0x302b2a,0x4b342b,0x292f3a][i%3],.82,'Morador');npc.root.position.set((i%2?1:-1)*(7+Math.floor(i/2)*1.4),0,-7-Math.floor(i/2)*5);npc.root.rotation.y=Math.PI;scene.add(npc.root)}
- }
- clock=new THREE.Clock();camera.position.set(0,6,11);camera.lookAt(0,1,0);
-}
-function hud(){$('hp').style.width=hp+'%';$('cp').style.width=cp+'%';$('ehp').style.width=ehp+'%'}
-function spawnFx(pos,color=0x72cfff,size=1){let g=new THREE.Group();for(let i=0;i<9;i++){let p=mesh(g,new THREE.SphereGeometry(.075*size,6,5),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.9}),[Math.cos(i/9*6.28)*.5*size,Math.sin(i/9*6.28)*.5*size,0])}g.position.copy(pos);scene.add(g);particles.push({g,t:.4})}
-function spawnProjectile(from,to,color,damage){let m=mesh(scene,new THREE.IcosahedronGeometry(.16,1),new THREE.MeshBasicMaterial({color}),from.clone());let dir=to.clone().sub(from).normalize();projectiles.push({m,dir,t:1.8,damage})}
-function finish(win){paused=true;$('result').textContent=win?'VITÓRIA':'DERROTA';$('resultText').textContent=mode==='story'?(win?'Capítulo concluído. Volte à vila para continuar.':'Treine e tente novamente.'):'Batalha finalizada.';$('overlay').style.display='flex'}
-function setAnim(a){anim=a;animT=0}
-function attack(){if(paused||arenaKind==='village'||attackCd>0)return;combo=combo%4+1;attackCd=.32;setAnim('attack');let d=player.position.distanceTo(enemy.position);if(d<3.2){ehp=Math.max(0,ehp-(combo===4?13:7));let dir=enemy.position.clone().sub(player.position).normalize();enemy.position.addScaledVector(dir,.35);eRig.torso.rotation.x=-.45;spawnFx(enemy.position.clone().add(new THREE.Vector3(0,1,0)),0xffc16a,.8);say(['Golpe rápido!','Combo de dois!','Combo de três!','Finalização!'][combo-1]);hud();if(ehp<=0)finish(true)}}
-function dash(){if(paused||cp<6)return;cp-=6;let dir=enemy?enemy.position.clone().sub(player.position):new THREE.Vector3(move.x,0,move.z);dir.y=0;if(dir.lengthSq()<.01)dir.set(0,0,-1);dir.normalize();player.position.addScaledVector(dir,2.25);setAnim('dash');spawnFx(player.position.clone().add(new THREE.Vector3(0,1,0)),0x74cfff,1);hud()}
-function jutsu(){if(paused||cp<25||arenaKind==='village')return;cp-=25;hud();setAnim('jutsu');spawnFx(player.position.clone().add(new THREE.Vector3(0,1.2,0)),0x59caff,1.5);let from=player.position.clone().add(new THREE.Vector3(0,1.2,0)),to=enemy.position.clone().add(new THREE.Vector3(0,1,0));spawnProjectile(from,to,0x55baff,22);say('JUTSU: projétil de chakra!')}
-function shuriken(){if(paused||cp<4||arenaKind==='village')return;cp-=4;hud();let from=player.position.clone().add(new THREE.Vector3(0,1.25,0)),to=enemy.position.clone().add(new THREE.Vector3(0,1,0));spawnProjectile(from,to,0xd9e2e8,6)}
-function sub(){if(paused||cp<12)return;cp-=12;hud();let old=player.position.clone();if(enemy){let dir=player.position.clone().sub(enemy.position).normalize();player.position.copy(enemy.position).addScaledVector(dir,2.2)}else player.position.add(new THREE.Vector3(0,0,-2));spawnFx(old.add(new THREE.Vector3(0,1,0)),0xd7c5a0,1.4);setAnim('dash');say('SUBSTITUIÇÃO!')}
-function jump(){if(!air&&!paused){air=true;vy=6.3;setAnim('jump')}}
-function animateRig(r,t,kind,dt){let moving=kind==='run'||kind==='dash',att=kind==='attack'||kind==='jutsu';r.torso.rotation.x=THREE.MathUtils.damp(r.torso.rotation.x,att?-.38:0,10,dt);r.torso.position.y=.43+(moving?Math.abs(Math.sin(t*13))*.035:Math.sin(t*2.5)*.012);r.legs[0].rotation.x=moving?Math.sin(t*13)*.8:0;r.legs[1].rotation.x=moving?-Math.sin(t*13)*.8:0;r.arms[0].rotation.x=att?-1.6:moving?-Math.sin(t*13)*.65:0;r.arms[1].rotation.x=att?-.9:moving?Math.sin(t*13)*.65:0;r.arms[0].rotation.z=att?-.5:0;r.arms[1].rotation.z=att?.5:0;r.head.rotation.y=Math.sin(t*1.5)*.025}
-function startGame(kind){['modeSelect','optionsScreen','hub','select'].forEach(x=>$(x).classList.remove('active'));mode=kind;paused=false;guard=false;hp=100;cp=65;ehp=100;combo=0;attackCd=0;enemyCd=1;air=false;vy=0;particles=[];projectiles=[];$('overlay').style.display='none';$('game').style.display='block';$('playerName').textContent=fighters[selected][0].toUpperCase();$('quest').textContent=kind==='story'?'MISSÃO: '+chapters[chapter][0]:'MODO: BATALHA LIVRE';$('stage').textContent=kind==='hub'?'VILA OCULTA DA FOLHA':chapters[chapter][0].toUpperCase()+' • ARENA';$('toast').style.display='block';buildStage(kind==='hub'?'village':'battle');hud();started=true;renderer.setAnimationLoop(loop);if(kind==='hub')say('Explore a vila com o direcional.')}
-function startBattle(){startGame('story')}
-function loop(){if(!renderer)return;let dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;if(!paused){attackCd=Math.max(0,attackCd-dt);toastT-=dt;if(toastT<=0)$('toast').style.display='none';let v=new THREE.Vector3(move.x,0,move.z);if(v.length()>1)v.normalize();let speed=arenaKind==='village'?4.2:4.8;if(v.lengthSq()){player.position.addScaledVector(v,dt*speed);player.rotation.y=Math.atan2(v.x,v.z);if(anim!=='dash'&&anim!=='attack'&&anim!=='jutsu')setAnim('run')}else if(attackCd===0&&anim!=='jutsu'&&anim!=='dash'&&anim!=='jump'&&anim!=='charge')setAnim('idle');player.position.x=THREE.MathUtils.clamp(player.position.x,-18,18);player.position.z=THREE.MathUtils.clamp(player.position.z,-22,18);
-if(air){vy-=14*dt;player.position.y+=vy*dt;if(player.position.y<=0){player.position.y=0;air=false;vy=0;setAnim('idle')}}
-if(anim==='dash'&&animT>.25)setAnim('idle');if(anim==='attack'&&attackCd===0)setAnim('idle');if(anim==='jutsu'&&animT>.5)setAnim('idle');if(arenaKind==='battle'&&enemy){let dir=player.position.clone().sub(enemy.position);dir.y=0;let d=dir.length();if(d>1.7){dir.normalize();enemy.position.addScaledVector(dir,dt*1.65);eRig.root.rotation.y=Math.atan2(-dir.x,-dir.z)}else if(!guard){enemyCd-=dt;if(enemyCd<=0){enemyCd=1.3;hp=Math.max(0,hp-6);setAnim('hit');spawnFx(player.position.clone().add(new THREE.Vector3(0,1,0)),0xe28a55,.6);hud();if(hp<=0)finish(false)}}enemy.rotation.y=Math.atan2(player.position.x-enemy.position.x,player.position.z-enemy.position.z);animateRig(eRig,t,'run',dt)}
-if(guard)pRig.arms.forEach(a=>a.rotation.x=-1.2);animT+=dt;animateRig(pRig,t,anim,dt);let focus=player.position.clone();let camDist=9.2;if(enemy){focus.add(enemy.position).multiplyScalar(.5);camDist=THREE.MathUtils.clamp(player.position.distanceTo(enemy.position)*1.35+6.5,9,17)}let target=new THREE.Vector3(focus.x,focus.y+camDist*.55,focus.z+camDist);camera.position.lerp(target,dt*3.2);camera.lookAt(focus.x,focus.y+1.05,focus.z-1.1);
-for(let i=projectiles.length-1;i>=0;i--){let p=projectiles[i];p.m.position.addScaledVector(p.dir,dt*15);p.t-=dt;if(enemy&&p.m.position.distanceTo(enemy.position.clone().add(new THREE.Vector3(0,1,0)))<.85){ehp=Math.max(0,ehp-p.damage);spawnFx(p.m.position,0x83d9ff,.8);scene.remove(p.m);projectiles.splice(i,1);hud();if(ehp<=0)finish(true)}else if(p.t<=0){scene.remove(p.m);projectiles.splice(i,1)}}
-for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.t-=dt;p.g.scale.multiplyScalar(1+dt*2);p.g.children.forEach(c=>c.material.opacity=Math.max(0,p.t*2));if(p.t<=0){scene.remove(p.g);particles.splice(i,1)}}
-}renderer.render(scene,camera)}
+const screens=['title','mode','missions','rosterScreen','opponentScreen','options'];
+function show(id){screens.forEach(s=>$(s).classList.toggle('active',s===id));if(id!=='game')$('game').style.display='none';}
+const modes=[
+ {title:'MODO<br>MISSÃO<br>DEFINITIVA',desc:'Explore a Vila da Folha, encontre missões e reviva batalhas da história.',target:'missions'},
+ {title:'MODO<br>COMBATE<br>LIVRE',desc:'Escolha dois ninjas, selecione a arena e lute contra a CPU.',target:'rosterScreen'},
+ {title:'MODO<br>OPÇÕES',desc:'Consulte os controles e ajuste sua forma de jogar.',target:'options'}
+];
+let modeIndex=0;
+function updateMode(){const m=modes[modeIndex];$('modeTitle').innerHTML=m.title;$('modeDesc').textContent=m.desc;}
+function confirmMode(){show(modes[modeIndex].target);}
+$('start').onclick=()=>show('mode');
+$('modeBack').onclick=()=>show('title');
+$('modePrev').onclick=()=>{modeIndex=(modeIndex+modes.length-1)%modes.length;updateMode()};
+$('modeNext').onclick=()=>{modeIndex=(modeIndex+1)%modes.length;updateMode()};
+$('modeConfirm').onclick=confirmMode;
+$('optionsBack').onclick=()=>show('mode');
+$('missionBack').onclick=()=>show('mode');
+$('rosterBack').onclick=()=>show('mode');
+$('opponentBack').onclick=()=>show('rosterScreen');
+updateMode();
 
-$('startStorm').onclick=()=>show('modeSelect');
-$('backToTitle').onclick=()=>show('titleScreen');
-let stormModeIndex=0;
-const stormModes=[{title:'MODO\nMISIÓN\nDEFINITIVA',desc:'Controla a Naruto en combates y minijuegos durante su aventura.',id:'modeStory'},{title:'MODO\nCOMBATE\nLIBRE',desc:'Lucha contra la CPU. Elige a tu personaje y combate.',id:'modeFree'},{title:'OPCIONES',desc:'Configura el juego y consulta los controles.',id:'modeOptions'}];
-function updateStormMode(){const m=stormModes[stormModeIndex];$('modePreview').dataset.title=m.title;$('modeDesc').textContent=m.desc;$('selectMode').onclick=()=>$(m.id).click();}
-$('prevMode').onclick=()=>{stormModeIndex=(stormModeIndex+stormModes.length-1)%stormModes.length;updateStormMode()};
-$('nextMode').onclick=()=>{stormModeIndex=(stormModeIndex+1)%stormModes.length;updateStormMode()};
-updateStormMode();
-\nfunction enterHub(){startGame('hub');$('hub').classList.add('active');paused=true;$('pause').textContent='VOLTAR ÀS MISSÕES';}
-$('modeStory').onclick=()=>{buildMissions();enterHub()};
-$('modeFree').onclick=()=>{show('select');$('confirmFighter').dataset.next='free'};
-$('modeOptions').onclick=()=>show('optionsScreen');
-$('optionsBack').onclick=()=>show('modeSelect');
-$('freeBtn').onclick=()=>show('modeSelect');
-$('rosterBtn').onclick=()=>{show('select');$('confirmFighter').dataset.next='roster'};
-$('backTitle').onclick=()=>{paused=false;$('hub').classList.remove('active');show('modeSelect')};
-$('cancelSelect').onclick=()=>show('modeSelect');
-$('confirmFighter').onclick=()=>{let n=$('confirmFighter').dataset.next;if(n==='roster'){say('Personagem selecionado');show('modeSelect')}else{chapter=0;startGame('free')}};
-$('exploreBtn').onclick=()=>{$('hub').classList.remove('active');paused=false;$('pause').textContent='PAUSAR';say('Explore Konoha. Toque em VOLTAR ÀS MISSÕES para abrir o quadro.');};$('trainingBtn').onclick=()=>{chapter=0;startGame('free')};
-$('hit').onclick=attack;$('dash').onclick=dash;$('jump').onclick=jump;$('guard').onpointerdown=()=>guard=true;$('guard').onpointerup=()=>guard=false;$('guard').onpointerleave=()=>guard=false;$('charge').onclick=()=>{if(!paused){cp=Math.min(100,cp+18);hud();setAnim('charge');say('Carregando chakra...')}};$('special').onclick=jutsu;$('shuriken').onclick=shuriken;$('sub').onclick=sub;$('support').onclick=()=>{if(cp>=18&&enemy){cp-=18;hud();assistT=1.2;let from=player.position.clone().add(new THREE.Vector3(-1,1,0)),to=enemy.position.clone().add(new THREE.Vector3(0,1,0));spawnProjectile(from,to,0xf3c86d,13);say('Ataque de suporte!')}else say('Suporte indisponível')};$('pause').onclick=()=>{if(mode==='hub'){paused=true;buildMissions();$('hub').classList.add('active');$('pause').textContent='VOLTAR ÀS MISSÕES';}else{paused=!paused;$('pause').textContent=paused?'RETOMAR':'PAUSAR'}};$('retry').onclick=()=>startGame(mode==='story'?'story':'free');$('returnHub').onclick=()=>{$('overlay').style.display='none';buildMissions();startGame('hub');$('hub').classList.add('active')};
-let stick=$('stick'),pid=null;function steer(e){let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.38),z=(e.clientY-r.top-r.height/2)/(r.height*.38),d=Math.hypot(x,z);if(d>1){x/=d;z/=d}move={x,z}}stick.onpointerdown=e=>{pid=e.pointerId;stick.setPointerCapture(pid);steer(e)};stick.onpointermove=e=>{if(e.pointerId===pid)steer(e)};stick.onpointerup=()=>{pid=null;move={x:0,z:0}};addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')move.z=-1;if(k==='s'||k==='arrowdown')move.z=1;if(k==='a'||k==='arrowleft')move.x=-1;if(k==='d'||k==='arrowright')move.x=1;if(k==='j')attack();if(k===' ')jump();if(k==='shift')dash();if(k==='k')jutsu();if(k==='l')shuriken();if(k==='u')sub()});addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(['w','s','a','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k))move={x:0,z:0}});addEventListener('resize',()=>{if(renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}});buildRoster();
-</script></body></html>
+const roster=[
+ ['Naruto Uzumaki',0xf07827,0x17243a],['Sasuke Uchiha',0x394f75,0x151b2a],['Sakura Haruno',0xc94e68,0x652b3d],['Kakashi Hatake',0x65798c,0x283442],['Rock Lee',0x32814c,0x17261e],
+ ['Neji Hyuga',0xb9c6d7,0x344153],['Tenten',0x9c654e,0x263b45],['Might Guy',0x28774c,0x17261e],['Shikamaru Nara',0x526d4b,0x1b2531],['Choji Akimichi',0x934d50,0x202b3b],
+ ['Ino Yamanaka',0xd2a4a5,0x593642],['Kiba Inuzuka',0x814b3a,0x20232c],['Shino Aburame',0x33495b,0x161f2a],['Hinata Hyuga',0x9aafc9,0x343e58],['Gaara',0x9c4a3e,0x482c28],
+ ['Temari',0xd2b46e,0x4b5364],['Kankuro',0x71556a,0x272d3c],['Orochimaru',0xd5c6ae,0x302b35],['Jiraiya',0xb94d37,0x403a3a],['Tsunade',0xd6b88b,0x4c7a5a],
+ ['Kabuto Yakushi',0x9c9eaa,0x344357],['Haku',0x8eb8bd,0x40556b],['Zabuza Momochi',0x56616b,0x28303a],['Kimimaro',0xb9b6a8,0x34303a],['Iruka Umino',0x765840,0x242a37]
+];
+let selected=0,opponent=1,storyMode=false,chapter=0;
+function fillRoster(id,which){const root=$(id);root.innerHTML='';roster.forEach((f,i)=>{const b=document.createElement('button');b.className='fighter'+(i===(which==='player'?selected:opponent)?' selected':'');b.textContent=f[0];b.onclick=()=>{if(which==='player')selected=i;else opponent=i;fillRoster(id,which);$(which==='player'?'fighterInfo':'opponentInfo').textContent=f[0]+' selecionado.'};root.append(b)});}
+$('fightNow').onclick=()=>{fillRoster('opponents','opponent');show('opponentScreen')};
+$('beginFree').onclick=()=>{storyMode=false;startBattle()};
+const chapters=[
+ ['País das Ondas','Zabuza Momochi','Arena da Ponte'],
+ ['Exame Chunin','Orochimaru','Floresta da Morte'],
+ ['Invasão de Konoha','Gaara','Vila da Folha'],
+ ['Busca por Tsunade','Kabuto Yakushi','Vale da Floresta'],
+ ['Resgate de Sasuke','Sasuke Uchiha','Vale do Fim']
+];
+function buildMissions(){const root=$('missionList');root.innerHTML='';chapters.forEach((c,i)=>{const b=document.createElement('button');b.className='choice';b.innerHTML='<span><strong>'+String(i+1).padStart(2,'0')+' • '+c[0]+'</strong><small>Combate principal • '+c[1]+'</small></span><b>›</b>';b.onclick=()=>{chapter=i;storyMode=true;selected=0;opponent=Math.max(0,roster.findIndex(x=>x[0]===c[1]));startBattle()};root.append(b)});}
+$('missionList').addEventListener('click',()=>{});
+buildMissions();
+fillRoster('roster','player');
+function mat(color){return new THREE.MeshToonMaterial({color});}
+function add(parent,geo,material,pos){const o=new THREE.Mesh(geo,material);o.position.set(pos[0],pos[1],pos[2]);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
+function makeFighter(data,scale=1){
+ const root=new THREE.Group();root.scale.setScalar(scale);
+ const cloth=mat(data[1]),skin=mat(0xe8b38d),hair=mat(data[2]),dark=mat(0x202632),metal=mat(0xb7c7d4),red=mat(0xb53c34),white=mat(0xf0eee5);
+ const hips=new THREE.Group();hips.position.y=.72;root.add(hips);
+ const torso=new THREE.Group();torso.position.y=.43;hips.add(torso);
+ add(torso,new THREE.CapsuleGeometry(.31,.48,5,12),cloth,[0,0,0]);
+ add(torso,new THREE.BoxGeometry(.52,.15,.15),dark,[0,.17,.18]);
+ add(torso,new THREE.BoxGeometry(.55,.12,.4),red,[0,-.2,0]);
+ const head=new THREE.Group();head.position.set(0,.67,.015);torso.add(head);
+ add(head,new THREE.SphereGeometry(.255,20,16),skin,[0,0,0]);
+ const eyes=[];
+ for(const s of [-1,1]){add(head,new THREE.SphereGeometry(.032,8,8),white,[s*.1,.025,.23]);eyes.push(add(head,new THREE.SphereGeometry(.016,8,8),dark,[s*.1,.02,.255]));add(head,new THREE.BoxGeometry(.09,.022,.02),hair,[s*.1,.075,.24]);}
+ add(head,new THREE.BoxGeometry(.46,.085,.1),dark,[0,.16,-.02]);add(head,new THREE.BoxGeometry(.43,.09,.07),metal,[0,.16,.045]);add(head,new THREE.BoxGeometry(.12,.05,.01),dark,[0,.16,.085]);
+ const spikeCount=data[0].includes('Shikamaru')?7:12;
+ for(let i=0;i<spikeCount;i++){const a=i/spikeCount*Math.PI*2;const sp=add(head,new THREE.ConeGeometry(.07+(i%3)*.012,.24+(i%4)*.04,5),hair,[Math.cos(a)*.18,.26,Math.sin(a)*.16]);sp.rotation.z=Math.cos(a)*-.48;sp.rotation.x=Math.sin(a)*.45;}
+ if(data[0].includes('Naruto'))for(const s of [-1,1])for(let k=0;k<3;k++)add(head,new THREE.BoxGeometry(.05,.012,.01),dark,[s*(.15+k*.025),-.07-k*.04,.24]);
+ if(data[0].includes('Sasuke')){const fringe=add(head,new THREE.ConeGeometry(.11,.35,5),hair,[0,.19,.17]);fringe.rotation.x=-.5;}
+ if(data[0].includes('Kakashi'))add(head,new THREE.BoxGeometry(.35,.15,.07),dark,[0,-.12,.19]);
+ const arms=[],legs=[];
+ for(const s of [-1,1]){
+  const arm=new THREE.Group();arm.position.set(s*.34,.2,0);torso.add(arm);
+  add(arm,new THREE.SphereGeometry(.13,10,8),cloth,[0,0,0]);add(arm,new THREE.CapsuleGeometry(.095,.3,4,8),cloth,[0,-.2,0]);add(arm,new THREE.SphereGeometry(.09,10,8),skin,[0,-.4,.04]);arms.push(arm);
+  const leg=new THREE.Group();leg.position.set(s*.16,-.27,0);hips.add(leg);
+  add(leg,new THREE.CapsuleGeometry(.12,.32,4,8),dark,[0,-.17,0]);add(leg,new THREE.BoxGeometry(.2,.11,.3),dark,[0,-.36,.08]);legs.push(leg);
+ }
+ add(hips,new THREE.BoxGeometry(.17,.2,.12),dark,[.25,.02,-.1]);
+ const shadow=add(root,new THREE.CircleGeometry(.43,20),new THREE.MeshBasicMaterial({color:0x101820,transparent:true,opacity:.28}),[0,.012,0]);shadow.rotation.x=-Math.PI/2;
+ return {root,torso,head,arms,legs,eyes};
+}
+let renderer=null,scene=null,camera=null,clock=null,player=null,enemy=null,pRig=null,eRig=null,anim='idle',animTime=0,move={x:0,z:0},guard=false,air=false,vy=0;
+let hp=100,cp=70,ehp=100,attackCooldown=0,enemyCooldown=1,combo=0,paused=false,projectiles=[],effects=[],arena='forest';
+function say(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(say.timer);say.timer=setTimeout(()=>$('toast').style.display='none',1800);}
+function updateHud(){$('hp').style.width=hp+'%';$('cp').style.width=cp+'%';$('ehp').style.width=ehp+'%';}
+function cleanGame(){if(renderer){renderer.setAnimationLoop(null);renderer.dispose();renderer.domElement.remove();renderer=null;}scene=null;player=null;enemy=null;pRig=null;eRig=null;projectiles=[];effects=[];}
+function stageBuild(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb8c4);scene.fog=new THREE.Fog(0x9bb8c4,32,90);
+ camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,150);
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;$('game').prepend(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xeaf5ff,0x64513e,2));
+ const sun=new THREE.DirectionalLight(0xffe3b8,2.2);sun.position.set(-12,22,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const ground=add(scene,new THREE.PlaneGeometry(130,130),new THREE.MeshToonMaterial({color:0x9b947d}),[0,-.04,0]);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;
+ const circle=add(scene,new THREE.CircleGeometry(14,64),new THREE.MeshToonMaterial({color:0xb2a183}),[0,.005,0]);circle.rotation.x=-Math.PI/2;
+ const ring=add(scene,new THREE.RingGeometry(13.8,14.08,64),new THREE.MeshBasicMaterial({color:0xe0bd62,side:THREE.DoubleSide}),[0,.02,0]);ring.rotation.x=-Math.PI/2;
+ for(let i=0;i<30;i++){const a=i/30*Math.PI*2,r=18+(i%4)*1.6,h=3+(i%4)*.7;add(scene,new THREE.CylinderGeometry(.18,.3,h,8),new THREE.MeshToonMaterial({color:0x60452f}),[Math.cos(a)*r,h/2,Math.sin(a)*r]);const crown=add(scene,new THREE.IcosahedronGeometry(1.55,1),mat([0x3e784b,0x326648,0x527b4b][i%3]),[Math.cos(a)*r,h+1,Math.sin(a)*r]);crown.scale.set(1.2,1.1,1.1);}
+ for(let i=0;i<12;i++){const a=i/12*Math.PI*2,r=12+(i%3)*1.2;const rock=add(scene,new THREE.DodecahedronGeometry(1+(i%3)*.3,0),mat([0x6d746e,0x817d70,0x5f6d68][i%3]),[Math.cos(a)*r,.5,Math.sin(a)*r]);rock.rotation.set(i*.3,i*.8,i*.2);}
+ pRig=makeFighter(roster[selected]);player=pRig.root;player.position.set(-1,0,3);scene.add(player);
+ eRig=makeFighter(roster[opponent]);enemy=eRig.root;enemy.position.set(1,0,-3);scene.add(enemy);
+ camera.position.set(0,7,13);camera.lookAt(0,1,0);clock=new THREE.Clock();
+}
+function setAnim(a){if(anim!==a){anim=a;animTime=0;}}
+function animateRig(r,t,state,dt){const running=state==='run'||state==='dash',attacking=state==='attack'||state==='jutsu'||state==='hit';r.torso.rotation.x=THREE.MathUtils.damp(r.torso.rotation.x,attacking?-.38:0,12,dt);r.torso.position.y=.43+(running?Math.abs(Math.sin(t*13))*.045:Math.sin(t*2.5)*.012);r.legs[0].rotation.x=running?Math.sin(t*13)*.85:0;r.legs[1].rotation.x=running?-Math.sin(t*13)*.85:0;r.arms[0].rotation.x=attacking?-1.65:running?-Math.sin(t*13)*.7:0;r.arms[1].rotation.x=attacking?-.9:running?Math.sin(t*13)*.7:0;r.arms[0].rotation.z=attacking?-.45:0;r.arms[1].rotation.z=attacking?.45:0;r.head.rotation.y=Math.sin(t*1.7)*.025;}
+function fx(pos,color=0x7bdfff){const group=new THREE.Group();for(let i=0;i<10;i++){const a=i/10*Math.PI*2;add(group,new THREE.SphereGeometry(.075,6,5),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.9}),[Math.cos(a)*.45,Math.sin(a)*.45,0]);}group.position.copy(pos);scene.add(group);effects.push({group,time:.45});}
+function shoot(from,to,color,damage){const orb=add(scene,new THREE.IcosahedronGeometry(.19,1),new THREE.MeshBasicMaterial({color,emissive:color,emissiveIntensity:.4}),from.toArray());projectiles.push({orb,dir:to.clone().sub(from).normalize(),time:1.6,damage});}
+function hudAction(name){if(paused)return;setAnim(name);}
+function doAttack(){if(paused||attackCooldown>0)return;attackCooldown=.3;combo=combo%4+1;setAnim('attack');const d=player.position.distanceTo(enemy.position);if(d<3.15){const damage=combo===4?14:8;ehp=Math.max(0,ehp-damage);const dir=enemy.position.clone().sub(player.position).normalize();enemy.position.addScaledVector(dir,.4);fx(enemy.position.clone().add(new THREE.Vector3(0,1,0)),0xffc46d);say(['Golpe!','Combo x2!','Combo x3!','Combo final!'][combo-1]);updateHud();if(ehp<=0)finish(true);}}
+function doDash(){if(paused||cp<5)return;cp-=5;let dir=enemy.position.clone().sub(player.position);dir.y=0;if(dir.lengthSq()<.01)dir.set(0,0,-1);dir.normalize();player.position.addScaledVector(dir,2.1);setAnim('dash');fx(player.position.clone().add(new THREE.Vector3(0,1,0)),0x75dfff);updateHud();}
+function doJutsu(){if(paused||cp<24)return;cp-=24;setAnim('jutsu');fx(player.position.clone().add(new THREE.Vector3(0,1.1,0)),0x57caff);shoot(player.position.clone().add(new THREE.Vector3(0,1.1,0)),enemy.position.clone().add(new THREE.Vector3(0,1,0)),0x54baff,23);say('NINJUTSU!');updateHud();}
+function doShuriken(){if(paused||cp<4)return;cp-=4;shoot(player.position.clone().add(new THREE.Vector3(0,1.1,0)),enemy.position.clone().add(new THREE.Vector3(0,1,0)),0xdde8ee,7);updateHud();}
+function doSub(){if(paused||cp<12)return;cp-=12;const old=player.position.clone();const dir=player.position.clone().sub(enemy.position).normalize();player.position.copy(enemy.position).addScaledVector(dir,2.3);fx(old.add(new THREE.Vector3(0,1,0)),0xe8d5ad);setAnim('dash');say('SUBSTITUIÇÃO!');updateHud();}
+function doJump(){if(paused||air)return;air=true;vy=6.2;setAnim('jump');}
+function chargeStart(){if(paused)return;setAnim('charge');}
+function finish(win){paused=true;$('result').textContent=win?'VITÓRIA':'DERROTA';$('resultText').textContent=win?'Você venceu a batalha.':'Você foi derrotado. Tente novamente.';$('overlay').style.display='flex';}
+function startBattle(){cleanGame();hp=100;cp=70;ehp=100;combo=0;attackCooldown=0;enemyCooldown=1;paused=false;guard=false;air=false;vy=0;move={x:0,z:0};setAnim('idle');$('overlay').style.display='none';$('game').style.display='block';$('playerName').textContent=roster[selected][0].toUpperCase();$('enemyName').textContent=roster[opponent][0].toUpperCase();$('stage').textContent=storyMode?chapters[chapter][2].toUpperCase(): 'ARENA DA FOLHA';$('hint').textContent=storyMode?'MISSÃO: '+chapters[chapter][0].toUpperCase():'BATALHA LIVRE • DERROTE O ADVERSÁRIO';stageBuild();updateHud();renderer.setAnimationLoop(loop);say('Lute! Ataques acertam quando estiver perto.');}
+function loop(){if(!renderer)return;const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;if(!paused){attackCooldown=Math.max(0,attackCooldown-dt);const v=new THREE.Vector3(move.x,0,move.z);if(v.length()>1)v.normalize();if(v.lengthSq()>.001){player.position.addScaledVector(v,dt*5.2);player.rotation.y=Math.atan2(v.x,v.z);if(anim!=='attack'&&anim!=='jutsu'&&anim!=='dash')setAnim('run');}else if(anim==='run')setAnim('idle');player.position.x=THREE.MathUtils.clamp(player.position.x,-12,12);player.position.z=THREE.MathUtils.clamp(player.position.z,-12,12);
+ if(air){vy-=14*dt;player.position.y+=vy*dt;if(player.position.y<=0){player.position.y=0;air=false;vy=0;setAnim('idle');}}
+ if(anim==='dash'&&animTime>.22)setAnim('idle');if(anim==='attack'&&attackCooldown===0)setAnim('idle');if(anim==='jutsu'&&animTime>.55)setAnim('idle');if(anim==='jump'&&!air)setAnim('idle');
+ const toPlayer=player.position.clone().sub(enemy.position);toPlayer.y=0;const dist=toPlayer.length();if(dist>1.75){toPlayer.normalize();enemy.position.addScaledVector(toPlayer,dt*1.75);enemy.rotation.y=Math.atan2(-toPlayer.x,-toPlayer.z);animateRig(eRig,t,'run',dt);}else if(!guard){enemyCooldown-=dt;if(enemyCooldown<=0){enemyCooldown=1.1;hp=Math.max(0,hp-5);setAnim('hit');fx(player.position.clone().add(new THREE.Vector3(0,1,0)),0xf18c5c);updateHud();if(hp<=0)finish(false);}}
+ enemy.rotation.y=Math.atan2(player.position.x-enemy.position.x,player.position.z-enemy.position.z);
+ if(guard){pRig.arms[0].rotation.x=-1.25;pRig.arms[1].rotation.x=-1.25;}
+ animTime+=dt;animateRig(pRig,t,anim,dt);
+ const focus=player.position.clone().add(enemy.position).multiplyScalar(.5);const distance=THREE.MathUtils.clamp(player.position.distanceTo(enemy.position)*1.2+7,9,16);const target=new THREE.Vector3(focus.x,focus.y+distance*.55,focus.z+distance);camera.position.lerp(target,dt*3);camera.lookAt(focus.x,focus.y+1,focus.z);
+ for(let i=projectiles.length-1;i>=0;i--){const p=projectiles[i];p.orb.position.addScaledVector(p.dir,dt*16);p.time-=dt;if(p.orb.position.distanceTo(enemy.position.clone().add(new THREE.Vector3(0,1,0)))<.85){ehp=Math.max(0,ehp-p.damage);fx(p.orb.position.clone(),0x8ce4ff);scene.remove(p.orb);projectiles.splice(i,1);updateHud();if(ehp<=0)finish(true);}else if(p.time<=0){scene.remove(p.orb);projectiles.splice(i,1);}}
+ for(let i=effects.length-1;i>=0;i--){const e=effects[i];e.time-=dt;e.group.scale.multiplyScalar(1+dt*2);e.group.children.forEach(c=>c.material.opacity=Math.max(0,e.time*2));if(e.time<=0){scene.remove(e.group);effects.splice(i,1);}}
+ }renderer.render(scene,camera);}
+$('attack').onclick=doAttack;$('dash').onclick=doDash;$('jump').onclick=doJump;$('jutsu').onclick=doJutsu;$('shuriken').onclick=doShuriken;$('sub').onclick=doSub;$('support').onclick=()=>{if(cp>=18&&!paused){cp-=18;shoot(player.position.clone().add(new THREE.Vector3(-.5,1,0)),enemy.position.clone().add(new THREE.Vector3(0,1,0)),0xf1ca72,13);say('ATAQUE DE SUPORTE!');updateHud();}};
+$('charge').onpointerdown=chargeStart;$('charge').onpointerup=()=>{if(!paused){cp=Math.min(100,cp+14);setAnim('idle');updateHud();}};$('charge').onpointerleave=()=>{if(!paused)setAnim('idle')};
+$('guard').onpointerdown=()=>{guard=true;};$('guard').onpointerup=()=>{guard=false;};$('guard').onpointerleave=()=>{guard=false;};
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'RETOMAR':'PAUSAR';if(paused)say('Jogo pausado');};
+$('retry').onclick=startBattle;$('toModes').onclick=()=>{cleanGame();$('game').style.display='none';show('mode');};
+let joyId=null;function steer(e){const r=$('joy').getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width*.38),z=(e.clientY-r.top-r.height/2)/(r.height*.38),d=Math.hypot(x,z);if(d>1){x/=d;z/=d;}move={x,z};}
+$('joy').onpointerdown=e=>{joyId=e.pointerId;$('joy').setPointerCapture(joyId);steer(e);};$('joy').onpointermove=e=>{if(e.pointerId===joyId)steer(e);};$('joy').onpointerup=()=>{joyId=null;move={x:0,z:0};};$('joy').onpointercancel=()=>{joyId=null;move={x:0,z:0};};
+const keys={};addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='j')doAttack();if(k==='k')doJutsu();if(k==='l')doShuriken();if(k==='u')doSub();if(k==='shift')doDash();if(k===' ')doJump();if(k==='e')guard=true;if(k==='c')chargeStart();if(k==='escape'&&renderer){paused=!paused;$('pause').textContent=paused?'RETOMAR':'PAUSAR';}});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;if(k==='e')guard=false;if(k==='c'&&!paused){cp=Math.min(100,cp+14);setAnim('idle');updateHud();}});
+function keyMove(){if(!renderer)return;let x=0,z=0;if(keys.a||keys.arrowleft)x-=1;if(keys.d||keys.arrowright)x+=1;if(keys.w||keys.arrowup)z-=1;if(keys.s||keys.arrowdown)z+=1;if(x||z)move={x,z};else if(!joyId)move={x:0,z:0};}
+setInterval(keyMove,35);
+addEventListener('resize',()=>{if(renderer&&camera){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}});
+</script>
+</body>
+</html>
