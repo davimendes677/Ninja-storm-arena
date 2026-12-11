@@ -7,7 +7,7 @@
 <title>Ninja Storm: Shinobi Chronicles</title>
 <style>
 :root{--gold:#f0cb70;--gold2:#b77b2e;--ink:#171c29;--cream:#fff0c8;--red:#a94832}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100f0b;color:#fff;font-family:Georgia,serif}button{font:700 14px Georgia,serif;color:var(--cream);background:#182235;border:2px solid #d3ad5e;padding:12px 16px;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(1.35);transform:scale(.98)}button:focus-visible{outline:3px solid #fff2a8;outline-offset:3px}.screen{position:absolute;inset:0;display:none;overflow:hidden}.screen.active{display:flex}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100f0b;color:#fff;font-family:Georgia,serif}button{font:700 14px Georgia,serif;color:var(--cream);background:#182235;border:2px solid #d3ad5e;padding:12px 16px;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(1.35);transform:scale(.98)}button:focus-visible{outline:3px solid #fff2a8;outline-offset:3px}.screen{position:absolute;inset:0;display:none;overflow:hidden;pointer-events:none;z-index:1}.screen.active{display:flex;pointer-events:auto;z-index:5}.screen.active button{pointer-events:auto;position:relative;z-index:8}
 #title{align-items:center;justify-content:center;background:#17140c}
 .title-bg{position:absolute;inset:0 8%;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#f7d978 0,#bd862d 49%,#45331a 100%)}
 .title-bg:before,.title-bg:after{content:"";position:absolute;inset:0;pointer-events:none}
@@ -32,13 +32,13 @@
 #start{position:absolute;left:0;right:0;bottom:19%;border:0;background:transparent;color:#fff7df;text-align:center;font:bold clamp(22px,4vw,44px) Georgia;text-shadow:3px 4px #49300e;letter-spacing:.05em}
 .copy{position:absolute;left:4%;bottom:3%;font:bold 10px Arial;color:#fff0c8;line-height:1.6}
 #mode{align-items:stretch;justify-content:center;background:#3e2c12}
-.mode-bg{position:absolute;inset:0 8%;background:radial-gradient(ellipse at 48% 42%,#f5d879,#b9812c 64%,#59421c)}
+.mode-bg{position:absolute;inset:0 8%;pointer-events:none;background:radial-gradient(ellipse at 48% 42%,#f5d879,#b9812c 64%,#59421c)}
 .mode-bg:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 18% 18%,transparent 0 32px,#fff0b955 34px 39px,transparent 41px 78px)}
 .mode-header{position:absolute;z-index:5;left:3%;top:2%;display:flex;align-items:center;gap:12px}
 .roundback{width:clamp(48px,7vw,78px);height:clamp(48px,7vw,78px);border-radius:50%;padding:0;font:900 34px Arial;background:radial-gradient(#fff0ad,#9f541d);border:5px solid #e7bb62}
 .mode-header strong{font:bold clamp(20px,3.4vw,38px) Georgia;color:#ffd65d;text-shadow:3px 3px #4b2b0b}
 .mode-title{position:absolute;z-index:2;left:7%;top:31%;width:60%;font:1000 clamp(34px,8vw,100px)/.86 Arial;color:white;letter-spacing:-.075em;text-transform:uppercase;text-shadow:5px 7px #37220d,0 0 10px #8e5b19;white-space:pre-line;transform:rotate(-4deg);pointer-events:none}
-.mode-figure{position:absolute;right:10%;top:18%;width:30%;height:70%;background:#241808;clip-path:polygon(35% 0,58% 10%,68% 25%,95% 35%,76% 45%,70% 65%,83% 100%,57% 100%,46% 72%,33% 100%,12% 100%,25% 63%,16% 45%,0 37%,22% 30%,23% 13%);filter:drop-shadow(10px 8px 0 #65400e)}
+.mode-figure{position:absolute;pointer-events:none;right:10%;top:18%;width:30%;height:70%;background:#241808;clip-path:polygon(35% 0,58% 10%,68% 25%,95% 35%,76% 45%,70% 65%,83% 100%,57% 100%,46% 72%,33% 100%,12% 100%,25% 63%,16% 45%,0 37%,22% 30%,23% 13%);filter:drop-shadow(10px 8px 0 #65400e)}
 .mode-desc{position:absolute;z-index:3;left:7%;right:7%;bottom:4%;height:9%;padding:6px 12px;background:#241b0ddd;color:#fff4d7;display:flex;align-items:center;justify-content:center;text-align:center;font:bold clamp(10px,1.5vw,18px) Georgia;overflow:hidden}
 .mode-nav{position:absolute;z-index:6;right:3%;top:39%;display:grid;gap:16px}
 .mode-nav button{border:0;background:transparent;color:#9bf4ff;font:900 clamp(34px,5vw,54px) Arial;text-shadow:2px 3px #11616b;padding:0}
@@ -127,7 +127,7 @@ const roster=[
  ['Neji Hyuga',0xb9c6d7,0x344153],['Tenten',0x9c654e,0x263b45],['Might Guy',0x28774c,0x17261e],['Shikamaru Nara',0x526d4b,0x1b2531],['Choji Akimichi',0x934d50,0x202b3b],
  ['Ino Yamanaka',0xd2a4a5,0x593642],['Kiba Inuzuka',0x814b3a,0x20232c],['Shino Aburame',0x33495b,0x161f2a],['Hinata Hyuga',0x9aafc9,0x343e58],['Gaara',0x9c4a3e,0x482c28],
  ['Temari',0xd2b46e,0x4b5364],['Kankuro',0x71556a,0x272d3c],['Orochimaru',0xd5c6ae,0x302b35],['Jiraiya',0xb94d37,0x403a3a],['Tsunade',0xd6b88b,0x4c7a5a],
- ['Kabuto Yakushi',0x9c9eaa,0x344357],['Haku',0x8eb8bd,0x40556b],['Zabuza Momochi',0x56616b,0x28303a],['Kimimaro',0xb9b6a8,0x34303a],['Iruka Umino',0x765840,0x242a37]
+ ['Kabuto Yakushi',0x9c9eaa,0x344357],['Haku',0x8eb8bd,0x40556b],['Zabuza Momochi',0x56616b,0x28303a],['Kimimaro',0xb9b6a8,0x34303a],['Iruka Umino',0x765840,0x242a37],\n ['Sai',0xd5d1c7,0x303a4b],['Yamato',0x557a5c,0x26364a],['Itachi Uchiha',0x242632,0x9b2529],['Kisame Hoshigaki',0x4c7c91,0x283b50],['Deidara',0xe1c9a3,0x343d49],['Sasori',0x9d5c4e,0x492e35],['Hidan',0xb9b8b3,0x393b46],['Kakuzu',0x354a48,0x222b35],['Pain',0xb64b3e,0x28232e],['Konan',0x7892b8,0x34405a],['Obito Uchiha',0x453b4a,0x252b39],['Madara Uchiha',0x8d3038,0x302331],['Hashirama Senju',0x4d8657,0x303b43],['Tobirama Senju',0x657f9b,0x313c4d],['Minato Namikaze',0xd6c08a,0x324b6c],['Kushina Uzumaki',0xc94a55,0x60313e],['Killer Bee',0x776d53,0x252c36],['Nagato',0x9a3d43,0x302b39],['A','0x596b7b',0x2a3440],['Boruto Uzumaki',0x5e9cc5,0x283b59],['Sarada Uchiha',0xb64d60,0x302b43],['Mitsuki',0xc2d5c8,0x536d7a],['Kawaki',0x927b70,0x34313d],['Naruto Adulto',0xe7a84e,0x334967],['Sasuke Adulto',0x4c5269,0x222a39],['Sakura Adulta',0xc66b79,0x4d3447],['Konohamaru',0x9b684c,0x34464c],['Momoshiki',0xe2d6c7,0x8b3546],['Kinshiki',0xb0a08b,0x693f39],['Isshiki',0xb9a98c,0x423a35],['Code',0xc4c2ba,0x9b393b]
 ];
 let selected=0,opponent=1,storyMode=false,chapter=0;
 function fillRoster(id,which){const root=$(id);root.innerHTML='';roster.forEach((f,i)=>{const b=document.createElement('button');b.className='fighter'+(i===(which==='player'?selected:opponent)?' selected':'');b.textContent=f[0];b.onclick=()=>{if(which==='player')selected=i;else opponent=i;fillRoster(id,which);$(which==='player'?'fighterInfo':'opponentInfo').textContent=f[0]+' selecionado.'};root.append(b)});}
