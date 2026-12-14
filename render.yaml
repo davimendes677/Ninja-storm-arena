@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: social-finder-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_TOKEN
+        generateValue: true
+    disk:
+      name: social-finder-data
+      mountPath: /var/data
+      sizeGB: 1
