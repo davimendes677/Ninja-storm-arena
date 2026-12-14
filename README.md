@@ -1,18 +1,18 @@
-# Naruto Storm: Complete Story
+# Social Finder
 
-Projeto independente de jogo 3D para navegador, desenvolvido em etapas.
+Aplicação web responsiva para iniciar pesquisas reversas de imagens em ferramentas públicas.
 
-## Direção
-- Plataforma: navegador (desktop e Android), sem APK.
-- Combate e arenas: referências visuais e de ritmo da série Naruto: Ultimate Ninja Storm 1–4.
-- Menu de modos: inspirado na organização visual de Storm 2.
-- Campanha planejada: Naruto clássico, Shippuden e Boruto, incluindo arcos filler.
+## Como usar
+1. Abra `index.html` pelo navegador.
+2. Selecione uma imagem JPG, PNG ou WEBP de até 15 MB.
+3. Abra Google Lens, Bing Visual Search ou Yandex Images.
+4. Envie a mesma imagem na ferramenta escolhida e confira os resultados.
 
-## Plano de desenvolvimento
-1. Base WebGL e controles para teclado/toque.
-2. Menu principal e seleção de modos.
-3. Seleção de personagens.
-4. Arena inicial, câmera e combate funcional.
-5. Campanha episódica com cenários e encontros próprios.
+## Privacidade e limites
+- A imagem selecionada é usada apenas para pré-visualização local nesta página.
+- O site não envia a imagem automaticamente a serviços externos.
+- A busca é por semelhança visual e páginas públicas, não reconhecimento facial.
+- Não garante localizar perfis, contas ou a identidade de pessoas.
 
-Este repositório é um projeto fan-made não oficial. Não inclui assets oficiais extraídos dos jogos ou do anime.
+## Publicação
+O projeto é estático e pode ser publicado pelo GitHub Pages usando a branch `main` e a pasta `/ (root)`.
